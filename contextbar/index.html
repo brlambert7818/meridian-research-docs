@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set up ContextBar, choose a Jira search and rollup, and open the issues behind each chart row.">
+  <title>ContextBar documentation | Meridian Research</title>
+  <link rel="icon" href="../assets/contextbar.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Meridian Research</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../">Apps</a><a href="./" aria-current="page">Documentation</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="page-heading">
+      <div class="wrap">
+        <div class="app-heading"><img src="../assets/contextbar.png" width="512" height="512" alt=""><h1>ContextBar documentation</h1></div>
+        <p>Set up a chart on a classic Jira Cloud dashboard and follow a breakdown row back to its issues.</p>
+      </div>
+    </div>
+    <div class="wrap page-layout">
+      <nav class="contents" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#setup">Add and configure</a></li>
+          <li><a href="#examples">Chart examples</a></li>
+          <li><a href="#read">Read and drill down</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+        </ul>
+      </nav>
+      <article class="article">
+        <section id="setup">
+          <h2>Add and configure a chart</h2>
+          <ol>
+            <li>Ask a Jira Cloud site administrator to install ContextBar if it’s unavailable on your site.</li>
+            <li>Open an editable classic Jira dashboard, choose <strong>Add gadget</strong>, and add <strong>ContextBar</strong>.</li>
+            <li>Open the gadget’s menu and choose <strong>Edit</strong>. Under <strong>Source</strong>, pick a visible <strong>Saved filter</strong> or enter <strong>Custom JQL</strong>.</li>
+            <li>Choose the <strong>Chart type</strong>, <strong>Group by</strong> field, and <strong>Metric</strong>. For a stacked chart, also choose <strong>Stack by</strong>.</li>
+            <li>Set the sort order, number of named groups, and empty-value preference. Set an <strong>Auto-refresh (minutes)</strong> interval if needed. Choose <strong>Save</strong>.</li>
+          </ol>
+          <p class="note">ContextBar uses the classic Jira dashboard. Atlassian plans to remove the underlying classic gadget module on May 17, 2027. <a href="https://developer.atlassian.com/cloud/jira/software/changelog/">Jira Cloud changelog</a></p>
+        </section>
+        <section id="examples">
+          <h2>Chart examples</h2>
+          <h3>Count work by project-specific field values</h3>
+          <p>With <strong>Custom JQL</strong>, use a project key such as <code>project = TEAM ORDER BY updated DESC</code>. Choose the custom field under <strong>Group by</strong> and select <strong>Issue count</strong>. The chart’s groups come from field values present on matching issues.</p>
+          <h3>See the hours left by status and priority</h3>
+          <p>Select <strong>Vertical stacked bar</strong>, group by <strong>Status</strong>, stack by <strong>Priority</strong>, and pick <strong>Time remaining (hours)</strong>. ContextBar converts Jira’s remaining estimates to hours. The metric menu also offers original estimate, time spent, estimate variance, Story Points, and available numeric custom fields. Variance is time spent minus original estimate.</p>
+        </section>
+        <section id="read">
+          <h2>Read and drill down</h2>
+          <ul>
+            <li>The breakdown shows each row’s metric, percentage share, and distinct issue count. Where a row offers <strong>View in Jira</strong>, use it to run the corresponding issue search with your Jira permissions.</li>
+            <li>ContextBar divides a multi-value issue’s metric across its groups and stacks. One issue can count toward several rows, so row issue counts can sum to more than the chart’s overall issue count.</li>
+            <li><strong>Top N</strong> retains 5 to 30 named groups. Additional groups appear under <strong>Other</strong>. Header totals and percentages use all fetched issues, including those hidden by the empty-value setting. An absent metric value contributes zero.</li>
+            <li>Drill-downs use current Jira data. Sprint filters can include historical membership, and Jira phrase matching can affect text-field results.</li>
+          </ul>
+        </section>
+        <section id="troubleshooting">
+          <h2>Troubleshooting</h2>
+          <ul>
+            <li><strong>A saved filter is missing.</strong> Check that it’s shared with your Jira account, or use Custom JQL.</li>
+            <li><strong>Viewers see different totals.</strong> Jira runs each chart and issue search with the viewer’s own access to filters, projects, and individual issues.</li>
+            <li><strong>The gadget reports a partial search.</strong> Narrow the query. A chart processes up to 2,000 issues, and slow searches may return fewer.</li>
+            <li><strong>A chart field is missing or blank.</strong> Check the field’s project context and whether matching issues have a value. Try <strong>Include empty values</strong> to check for unset values.</li>
+          </ul>
+          <p><a href="../support/">Get ContextBar support</a></p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Meridian Research</span>
+      <nav aria-label="Footer"><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

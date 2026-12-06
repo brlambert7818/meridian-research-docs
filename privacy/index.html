@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ContextBar’s privacy policy, Jira access scopes, hosting, and zero-egress security datasheet.">
+  <title>Privacy and security | Meridian Research</title>
+  <link rel="icon" href="../assets/contextbar.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Meridian Research</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../">Apps</a><a href="../contextbar/">Documentation</a><a href="./" aria-current="page">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="page-heading">
+      <div class="wrap">
+        <h1>Privacy and security</h1>
+        <p>ContextBar processes chart data on Atlassian Forge and sends zero Jira data to external destinations.</p>
+      </div>
+    </div>
+    <div class="wrap page-layout">
+      <nav class="contents" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#policy">ContextBar privacy policy</a></li>
+          <li><a href="#security">Security datasheet</a></li>
+          <li><a href="#website">Website and support</a></li>
+          <li><a href="#controls">Customer controls</a></li>
+        </ul>
+      </nav>
+      <article class="article">
+        <section id="policy">
+          <h2>ContextBar privacy policy</h2>
+          <p>Effective on initial public release. Meridian Research, the publisher identified in the Marketplace listing, is responsible for the processing described in this policy.</p>
+          <h3>What ContextBar reads</h3>
+          <p>When a gadget loads or refreshes, ContextBar uses the selected saved filter or entered JQL. It reads the Jira filters and field names the current user can access, plus the issue identifiers and field values needed to build the chart, totals, and Jira search links. Depending on the selected fields, that can include Jira account IDs, display names, or the summary of a parent issue. Forge supplies license context for access checks.</p>
+          <h3>Where the data goes</h3>
+          <p>Atlassian hosts the Forge runtime, dashboard settings, and Jira data. Search and rollup results go to the requesting Jira dashboard. Jira stores the chart settings as part of the dashboard. Meridian Research maintains zero separate copies of issue data, charts, or saved filters, and sends no chart data to publisher systems or independent processors.</p>
+          <p>Jira governs the storage locations and retention of data held by your Atlassian site. ContextBar has no separate data store or country of storage. Atlassian describes its processing locations and your site’s data residency controls in its own documentation.</p>
+          <p><a href="https://www.atlassian.com/legal/privacy-policy">Atlassian Privacy Policy</a> · <a href="https://www.atlassian.com/software/data-residency">Atlassian data residency</a></p>
+        </section>
+        <section id="security">
+          <h2>Zero-egress security datasheet</h2>
+          <div class="table-scroll">
+            <table aria-label="ContextBar security datasheet">
+              <thead><tr><th scope="col">Area</th><th scope="col">Implementation</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Hosting</th><td>Atlassian Forge Node.js 22 and native UI Kit on Jira Cloud. Forge hosts the gadget thumbnail.</td></tr>
+                <tr><th scope="row">Egress and storage</th><td>Zero external domains and zero remote backends. The app has zero app-owned storage, databases, or caches.</td></tr>
+                <tr><th scope="row">Authorization</th><td>Jira requests run as the dashboard viewer. Jira checks filter visibility, project permissions, issue security, and app access. Forge license checks run server-side.</td></tr>
+                <tr><th scope="row"><code>read:jira-work</code></th><td>Reads filters, field definitions, and selected issue fields. The Jira enhanced search uses a read-only POST.</td></tr>
+                <tr><th scope="row"><code>read:jira-user</code></th><td>Covers Jira display names and account IDs used for person-based charts and Jira search links.</td></tr>
+                <tr><th scope="row">Logging and analytics</th><td>ContextBar emits zero application logs containing customer data and includes zero advertising, usage trackers, or analytics SDKs. Atlassian may collect platform operational data.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Atlassian assesses Runs on Atlassian eligibility by deployed version and displays the badge for qualifying Marketplace apps. <a href="https://developer.atlassian.com/platform/forge/runs-on-atlassian/">Runs on Atlassian</a></p>
+        </section>
+        <section id="website">
+          <h2>Website and support</h2>
+          <p>This documentation site has no Meridian Research analytics or tracking cookies. GitHub Pages hosts the site and records visitor IP addresses for security. The public GitHub issue tracker displays the information you choose to post. Meridian Research uses support details to respond to the request and investigate the reported behavior.</p>
+          <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a></p>
+        </section>
+        <section id="controls">
+          <h2>Customer controls and privacy requests</h2>
+          <p>Dashboard editors can change settings or remove the gadget. Site administrators can uninstall it. Jira administrators control access to saved filters, dashboards, projects, and issues.</p>
+          <p>Use the channels on the <a href="../support/">support page</a> for privacy requests or security reports. For a request involving personal or site details, use a private channel. Meridian Research publishes policy changes here and will notify affected customers and Atlassian of material changes as required.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Meridian Research</span>
+      <nav aria-label="Footer"><a href="./">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
